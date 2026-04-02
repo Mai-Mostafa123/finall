@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, Suspense } from 'react' // ضفنا Suspense هنا
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff, Zap } from 'lucide-react'
@@ -11,7 +11,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/lib/auth-context'
 import { toast } from 'sonner'
 
-export default function LoginPage() {
+// 1. عملنا مكون جديد وحطينا فيه كل الكود الأصلي بتاعك
+function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const redirect = searchParams.get('redirect') || '/'
@@ -103,18 +104,22 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          {/* Demo credentials */}
           <div className="mt-6 rounded-lg bg-muted p-4">
             <p className="mb-2 text-xs font-medium text-muted-foreground">Demo Credentials:</p>
-            <p className="text-xs text-muted-foreground">
-              Admin: admin@blink.com / admin123
-            </p>
-            <p className="text-xs text-muted-foreground">
-              User: john@example.com / password123
-            </p>
+            <p className="text-xs text-muted-foreground">Admin: admin@blink.com / admin123</p>
+            <p className="text-xs text-muted-foreground">User: john@example.com / password123</p>
           </div>
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+// 2. ده المكون اللي Next.js بيناديه، ومهمته بس يغلف الفورم بـ Suspense
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="flex min-h-screen items-center justify-center">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   )
 }
