@@ -11,7 +11,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/lib/auth-context'
 import { toast } from 'sonner'
 
-// 1. عملنا مكون جديد وحطينا فيه كل الكود الأصلي بتاعك
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
